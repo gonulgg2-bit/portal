@@ -1,0 +1,6 @@
+{
+  "name": "Gönül Gençyılmaz — Öğretmen Portalı",
+  "description": "Haftalık ödev takibi, Google Takvim hatırlatma entegrasyonu ve sınıfta parmak kaldıran öğrenciler için rastgele söz hakkı seçici.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

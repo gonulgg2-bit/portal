@@ -1,0 +1,3242 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gönül Gençyılmaz — Öğretmen Portalı</title>
+    <meta
+      name="description"
+      content="Haftalık ödev takibi, Google Takvim hatırlatma entegrasyonu ve sınıfta parmak kaldıran öğrenciler için rastgele söz hakkı seçici."
+    />
+    <meta property="og:title" content="Gönül Gençyılmaz — Öğretmen Portalı" />
+    <meta
+      property="og:description"
+      content="Haftalık ödev takibi, Google Takvim hatırlatma entegrasyonu ve sınıfta parmak kaldıran öğrenciler için rastgele söz hakkı seçici."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #f7f8fa;
+        --bg-surface: #ffffff;
+        --bg-subtle: #eef1f5;
+        --bg-hover: #f1f4f8;
+
+        --ink-primary: #0f172a;
+        --ink-secondary: #475569;
+        --ink-muted: #64748b;
+
+        --border-hairline: #e2e8f0;
+        --border-strong: #cbd5e1;
+
+        --accent: #0f4c5c;
+        --accent-hover: #0a3844;
+        --accent-soft: #e6f1f4;
+
+        --hand-bg: #fffbeb;
+        --hand-border: #d97706;
+        --hand-ink: #92400e;
+
+        --success-bg: #ecfdf5;
+        --success-border: #059669;
+        --success-ink: #065f46;
+
+        --danger-bg: #fef2f2;
+        --danger-border: #dc2626;
+        --danger-ink: #991b1b;
+
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+
+        --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+        --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-body);
+        line-height: 1.55;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        font-size: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .tabular {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Top Bar Contract: 3 zones separated by gap-8 */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.1875rem;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .primary-nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 100%;
+      }
+
+      .nav-link {
+        position: relative;
+        height: 100%;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms var(--ease-out);
+      }
+
+      .nav-link:hover {
+        color: var(--ink-primary);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transition: transform 180ms var(--ease-out);
+      }
+
+      .nav-link[aria-current='page'] {
+        color: var(--ink-primary);
+        font-weight: 600;
+      }
+
+      .nav-link[aria-current='page']::after {
+        transform: scaleX(1);
+      }
+
+      .header-action {
+        flex-shrink: 0;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          background-color 150ms var(--ease-out),
+          border-color 150ms var(--ease-out),
+          color 150ms var(--ease-out),
+          transform 150ms var(--ease-out);
+      }
+
+      .btn:active {
+        transform: scale(0.985);
+      }
+
+      .btn:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        color: #ffffff;
+        border: 1px solid var(--accent);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background-color: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background-color: var(--bg-surface);
+        color: var(--ink-primary);
+        border: 1px solid var(--border-strong);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background-color: var(--bg-hover);
+        border-color: #94a3b8;
+      }
+
+      .btn-ghost {
+        background-color: transparent;
+        color: var(--ink-secondary);
+        border: 1px solid transparent;
+      }
+
+      .btn-ghost:hover:not(:disabled) {
+        background-color: var(--bg-subtle);
+        color: var(--ink-primary);
+      }
+
+      .btn-danger-ghost {
+        background-color: transparent;
+        color: var(--danger-ink);
+        border: 1px solid transparent;
+      }
+
+      .btn-danger-ghost:hover:not(:disabled) {
+        background-color: var(--danger-bg);
+        border-color: #fecaca;
+      }
+
+      .btn-danger {
+        background-color: var(--danger-border);
+        color: #ffffff;
+        border: 1px solid var(--danger-border);
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        background-color: #b91c1c;
+      }
+
+      .btn-lg {
+        min-height: 48px;
+        padding: 12px 24px;
+        font-size: 0.9375rem;
+        border-radius: var(--radius-md);
+      }
+
+      .btn-sm {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 0.8125rem;
+      }
+
+      .icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .icon-lg {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Main Layout */
+      .main-container {
+        flex: 1;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 36px 24px 64px;
+      }
+
+      .view-section {
+        display: none;
+      }
+
+      .view-section.active {
+        display: block;
+      }
+
+      /* Page Intro */
+      .page-intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border-hairline);
+        margin-bottom: 28px;
+      }
+
+      .intro-copy {
+        max-width: 660px;
+      }
+
+      .kicker {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        margin-bottom: 8px;
+      }
+
+      .page-title {
+        font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+        text-wrap: balance;
+        margin-bottom: 10px;
+      }
+
+      .page-desc {
+        font-size: 0.96875rem;
+        color: var(--ink-secondary);
+        max-width: 60ch;
+      }
+
+      .intro-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Segmented Control (Interactive Filter/Mode Buttons) */
+      .segmented {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px;
+        background-color: var(--bg-subtle);
+        border-radius: var(--radius-md);
+        gap: 2px;
+      }
+
+      .segmented-btn {
+        min-height: 34px;
+        padding: 6px 12px;
+        border-radius: var(--radius-sm);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          background-color 150ms var(--ease-out),
+          color 150ms var(--ease-out);
+      }
+
+      .segmented-btn:hover {
+        color: var(--ink-primary);
+      }
+
+      .segmented-btn.active {
+        background-color: var(--bg-surface);
+        color: var(--ink-primary);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      }
+
+      /* Notice Banner */
+      .shared-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        margin-bottom: 24px;
+        background-color: var(--accent-soft);
+        border: 1px solid #b6d6df;
+        border-radius: var(--radius-md);
+        color: var(--accent-hover);
+        font-size: 0.9rem;
+      }
+
+      .shared-banner strong {
+        font-weight: 600;
+      }
+
+      /* Form Panel */
+      .form-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        margin-bottom: 28px;
+      }
+
+      .form-panel[hidden] {
+        display: none;
+      }
+
+      .form-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .form-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .col-6 {
+        grid-column: span 6;
+      }
+      .col-4 {
+        grid-column: span 4;
+      }
+      .col-3 {
+        grid-column: span 3;
+      }
+      .col-12 {
+        grid-column: span 12;
+      }
+
+      .field label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+
+      .input,
+      .select,
+      .textarea {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 12px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-size: 0.9375rem;
+        color: var(--ink-primary);
+        transition: border-color 150ms var(--ease-out);
+      }
+
+      .input:focus,
+      .select:focus,
+      .textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+      }
+
+      .textarea {
+        min-height: 92px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      /* Homework Filter Toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .search-wrap {
+        position: relative;
+        min-width: 240px;
+        flex: 0 1 300px;
+      }
+
+      .search-wrap .icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ink-muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        min-height: 40px;
+        padding: 8px 12px 8px 36px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      /* Homework Summary Line (unboxed text metadata) */
+      .summary-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+        margin-bottom: 12px;
+      }
+
+      .meta-sep {
+        margin: 0 6px;
+        color: var(--border-strong);
+      }
+
+      /* Homework List Container (single elevation, hairline dividers, no nested cards) */
+      .homework-list {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .homework-row {
+        padding: 24px 26px;
+        border-bottom: 1px solid var(--border-hairline);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px 28px;
+        align-items: start;
+        transition: background-color 150ms var(--ease-out);
+      }
+
+      .homework-row:last-child {
+        border-bottom: none;
+      }
+
+      .homework-row:hover {
+        background-color: #fbfcfd;
+      }
+
+      .homework-row.is-completed .hw-title {
+        text-decoration: line-through;
+        color: var(--ink-muted);
+      }
+
+      .homework-row.is-completed .hw-desc {
+        color: var(--ink-muted);
+      }
+
+      .hw-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+        margin-bottom: 8px;
+        line-height: 1.5;
+      }
+
+      .hw-subject {
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .hw-due-soon {
+        font-weight: 600;
+        color: var(--hand-ink);
+      }
+
+      .hw-overdue {
+        font-weight: 600;
+        color: var(--danger-ink);
+      }
+
+      .hw-done-text {
+        font-weight: 600;
+        color: var(--success-ink);
+      }
+
+      .hw-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+        margin-bottom: 8px;
+      }
+
+      .hw-desc {
+        font-size: 0.9375rem;
+        color: var(--ink-secondary);
+        max-width: 68ch;
+        white-space: pre-line;
+      }
+
+      .hw-note {
+        margin-top: 10px;
+        font-size: 0.8125rem;
+        color: var(--ink-muted);
+      }
+
+      .hw-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        min-width: 210px;
+      }
+
+      .hw-calendar-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .hw-teacher-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+      }
+
+      .confirm-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8125rem;
+        color: var(--danger-ink);
+      }
+
+      /* Empty State */
+      .empty-state {
+        padding: 56px 24px;
+        text-align: center;
+        color: var(--ink-secondary);
+      }
+
+      .empty-state h3 {
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
+
+      .empty-state p {
+        font-size: 0.9375rem;
+        color: var(--ink-muted);
+        max-width: 46ch;
+        margin: 0 auto 20px;
+      }
+
+      /* =======================================================
+         VIEW 2: SÖZ HAKKI (Two-Zone Educational Stage + Grid)
+         ======================================================= */
+      .picker-top-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+        gap: 24px;
+        align-items: stretch;
+        margin-bottom: 32px;
+      }
+
+      .stage-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .stage-meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.84375rem;
+        color: var(--ink-muted);
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .stage-spotlight {
+        min-height: 196px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px 20px;
+        border-radius: var(--radius-md);
+        background-color: var(--bg-canvas);
+        transition:
+          background-color 200ms var(--ease-out),
+          transform 200ms var(--ease-out);
+      }
+
+      .stage-spotlight.state-spinning {
+        background-color: var(--accent-soft);
+      }
+
+      .stage-spotlight.state-granted {
+        background-color: var(--success-bg);
+      }
+
+      .stage-spotlight.state-skipped {
+        background-color: var(--hand-bg);
+      }
+
+      .spotlight-kicker {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        margin-bottom: 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .state-granted .spotlight-kicker {
+        color: var(--success-ink);
+      }
+
+      .state-skipped .spotlight-kicker {
+        color: var(--hand-ink);
+      }
+
+      .spotlight-name {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--ink-primary);
+        text-wrap: balance;
+      }
+
+      .spotlight-sub {
+        margin-top: 10px;
+        font-size: 0.9375rem;
+        color: var(--ink-secondary);
+        max-width: 48ch;
+      }
+
+      .spotlight-followup {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .stage-primary-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .stage-options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-hairline);
+        font-size: 0.84375rem;
+        color: var(--ink-secondary);
+      }
+
+      .checkbox-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        user-select: none;
+        min-height: 36px;
+      }
+
+      .checkbox-label input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      /* Right Control & History Deck */
+      .deck-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .deck-section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .deck-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .deck-buttons .btn {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .deck-divider {
+        height: 1px;
+        background-color: var(--border-hairline);
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .history-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 220px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .history-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.875rem;
+      }
+
+      .history-item:last-child {
+        border-bottom: none;
+      }
+
+      .history-empty {
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+        padding: 12px 0;
+      }
+
+      /* 20-Student Classroom Grid */
+      .classroom-section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .classroom-section-head h2 {
+        font-size: 1.3125rem;
+        font-weight: 600;
+      }
+
+      .classroom-hint {
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      .student-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .student-tile {
+        text-align: left;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        min-height: 98px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        transition:
+          border-color 150ms var(--ease-out),
+          background-color 150ms var(--ease-out),
+          transform 150ms var(--ease-out);
+      }
+
+      .student-tile:hover {
+        border-color: var(--border-strong);
+        background-color: #fbfcfd;
+      }
+
+      .student-tile.hand-raised {
+        background-color: var(--hand-bg);
+        border-color: var(--hand-border);
+      }
+
+      .student-tile.is-highlighting {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+        transform: scale(1.02);
+      }
+
+      .student-tile.is-winner {
+        background-color: var(--success-bg);
+        border-color: var(--success-border);
+        transform: scale(1.02);
+      }
+
+      .tile-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.78125rem;
+        color: var(--ink-muted);
+      }
+
+      .tile-name {
+        font-size: 0.96875rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+        line-height: 1.25;
+      }
+
+      .tile-status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.78125rem;
+        color: var(--ink-muted);
+      }
+
+      .tile-hand-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 600;
+      }
+
+      .student-tile.hand-raised .tile-hand-label {
+        color: var(--hand-ink);
+      }
+
+      .student-tile.is-winner .tile-hand-label {
+        color: var(--success-ink);
+      }
+
+      /* =======================================================
+         VIEW 3: SINIF LİSTESİ (Roster Manager)
+         ======================================================= */
+      .roster-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .table-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .roster-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      .roster-table th {
+        text-align: left;
+        font-size: 0.78125rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        padding: 14px 18px;
+        background-color: var(--bg-canvas);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .roster-table td {
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--border-hairline);
+        vertical-align: middle;
+      }
+
+      .roster-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .roster-side-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .inline-add-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        background-color: var(--bg-surface);
+        margin-top: auto;
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.84375rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .footer-link {
+        font-size: 0.84375rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        transition: color 150ms var(--ease-out);
+      }
+
+      .footer-link:hover {
+        color: var(--ink-primary);
+        text-decoration: underline;
+      }
+
+      /* Toast */
+      .toast-region {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .toast {
+        pointer-events: auto;
+        background-color: var(--ink-primary);
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        max-width: 360px;
+        animation: toastIn 180ms var(--ease-out);
+      }
+
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .picker-top-grid,
+        .roster-layout {
+          grid-template-columns: 1fr;
+        }
+        .student-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header-inner {
+          padding: 0 16px;
+          gap: 16px;
+          height: 58px;
+        }
+        .brand-wordmark {
+          font-size: 1.05rem;
+        }
+        .primary-nav {
+          gap: 16px;
+        }
+        .nav-link {
+          font-size: 0.84375rem;
+        }
+        .header-action .btn {
+          padding: 8px 12px;
+          font-size: 0.8125rem;
+        }
+        .main-container {
+          padding: 24px 16px 48px;
+        }
+        .homework-row {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .hw-actions {
+          align-items: flex-start;
+          min-width: 0;
+        }
+        .hw-calendar-group,
+        .hw-teacher-group {
+          justify-content: flex-start;
+        }
+        .col-6,
+        .col-4,
+        .col-3 {
+          grid-column: span 12;
+        }
+        .student-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .header-inner {
+          gap: 10px;
+        }
+        .brand-wordmark {
+          max-width: 118px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .primary-nav {
+          gap: 12px;
+        }
+        .nav-link {
+          font-size: 0.8125rem;
+        }
+        .btn-label-hide-xs {
+          display: none;
+        }
+        .student-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar: Strictly 3 Zones -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#odevler" class="brand-wordmark" data-nav="odevler">Gönül Gençyılmaz</a>
+
+        <nav class="primary-nav" aria-label="Ana menü">
+          <a href="#odevler" class="nav-link" data-nav="odevler" aria-current="page">Haftalık Ödevler</a>
+          <a href="#soz-hakki" class="nav-link" data-nav="soz-hakki">Söz Hakkı</a>
+          <a href="#sinif" class="nav-link" data-nav="sinif">Sınıf Listesi</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" class="btn btn-primary" id="headerAddHwBtn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Ödev Ekle</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ==================== VIEW 1: HAFTALIK ÖDEVLER ==================== -->
+      <section id="view-odevler" class="view-section active" aria-labelledby="hwHeading">
+        <div id="sharedModeBanner" class="shared-banner" hidden>
+          <div>
+            <strong>Paylaşılan Öğrenci Görünümü:</strong> Gönül Gençyılmaz tarafından paylaşılan haftalık ödevleri görüntülüyorsunuz. İstediğiniz ödevi tek tıkla Google Takviminize ekleyerek hatırlatma alabilirsiniz.
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="exitSharedModeBtn">
+            Kendi Portalıma Dön
+          </button>
+        </div>
+
+        <div class="page-intro">
+          <div class="intro-copy">
+            <p class="kicker">Gönül Gençyılmaz · Sınıf ve Ödev Portalı</p>
+            <h1 id="hwHeading" class="page-title">Haftalık Ödev Takibi</h1>
+            <p class="page-desc">
+              Haftalık ödevleri planlayın; öğrenciler dışarıdan erişip tek tıkla Google Takvim'e ekleyerek teslim günü hatırlatıcısı oluştursun.
+            </p>
+          </div>
+
+          <div class="intro-controls" id="hwIntroControls">
+            <div class="segmented" role="group" aria-label="Görünüm modu">
+              <button type="button" class="segmented-btn active" id="modeTeacherBtn">Öğretmen</button>
+              <button type="button" class="segmented-btn" id="modeStudentBtn">Öğrenci Görünümü</button>
+            </div>
+            <button type="button" class="btn btn-secondary" id="copyShareLinkBtn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+              <span>Öğrenci Linkini Kopyala</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="downloadAllIcsBtn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Tüm Hafta (.ics)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Homework Add / Edit Form -->
+        <div id="hwFormPanel" class="form-panel" hidden>
+          <div class="form-header">
+            <h2 id="hwFormHeading" class="form-title">Yeni Haftalık Ödev Ekle</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="closeHwFormBtn">Kapat</button>
+          </div>
+          <form id="hwForm">
+            <input type="hidden" id="hwEditId" />
+            <div class="form-grid">
+              <div class="field col-6">
+                <label for="hwTitleInput">Ödev Başlığı</label>
+                <input
+                  id="hwTitleInput"
+                  class="input"
+                  type="text"
+                  required
+                  maxlength="120"
+                  placeholder="Örn: Kesirlerle İşlemler Çalışma Kağıdı"
+                />
+              </div>
+
+              <div class="field col-3">
+                <label for="hwSubjectInput">Ders</label>
+                <select id="hwSubjectInput" class="select">
+                  <option value="Matematik">Matematik</option>
+                  <option value="Türkçe">Türkçe</option>
+                  <option value="Fen Bilimleri">Fen Bilimleri</option>
+                  <option value="Sosyal Bilgiler">Sosyal Bilgiler</option>
+                  <option value="İngilizce">İngilizce</option>
+                  <option value="Hayat Bilgisi">Hayat Bilgisi</option>
+                  <option value="Görsel Sanatlar">Görsel Sanatlar</option>
+                  <option value="Genel">Genel</option>
+                </select>
+              </div>
+
+              <div class="field col-3">
+                <label for="hwWeekInput">Hafta</label>
+                <input
+                  id="hwWeekInput"
+                  class="input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Örn: 15. Hafta"
+                />
+              </div>
+
+              <div class="field col-4">
+                <label for="hwDueDateInput">Teslim Tarihi</label>
+                <input id="hwDueDateInput" class="input" type="date" required />
+              </div>
+
+              <div class="field col-4">
+                <label for="hwDueTimeInput">Teslim Saati</label>
+                <input id="hwDueTimeInput" class="input" type="time" required value="18:00" />
+              </div>
+
+              <div class="field col-4">
+                <label for="hwReminderInput">Takvim Hatırlatma Notu</label>
+                <select id="hwReminderInput" class="select">
+                  <option value="1 gün önce">Teslimden 1 gün önce hatırlat</option>
+                  <option value="3 saat önce">Teslimden 3 saat önce hatırlat</option>
+                  <option value="1 saat önce">Teslimden 1 saat önce hatırlat</option>
+                </select>
+              </div>
+
+              <div class="field col-12">
+                <label for="hwDescInput">Açıklama ve Yönergeler</label>
+                <textarea
+                  id="hwDescInput"
+                  class="textarea"
+                  required
+                  maxlength="800"
+                  placeholder="Ders kitabı sayfaları, deftere yazılacak sorular veya öğrencinin dikkat etmesi gereken notlar..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="cancelHwFormBtn">Vazgeç</button>
+              <button type="submit" class="btn btn-primary" id="submitHwBtn">Ödevi Kaydet</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filters & Search -->
+        <div class="toolbar">
+          <div class="filter-group">
+            <div class="segmented" id="subjectFilters" role="group" aria-label="Derse göre filtrele"></div>
+            <div class="segmented" id="statusFilters" role="group" aria-label="Duruma göre filtrele">
+              <button type="button" class="segmented-btn active" data-status="active">Aktif</button>
+              <button type="button" class="segmented-btn" data-status="completed">Tamamlanan</button>
+              <button type="button" class="segmented-btn" data-status="all">Tümü</button>
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="hwSearchInput"
+              class="search-input"
+              type="search"
+              placeholder="Ödev veya ders ara..."
+              aria-label="Ödev veya ders ara"
+            />
+          </div>
+        </div>
+
+        <div id="hwSummaryLine" class="summary-line"></div>
+        <div id="homeworkList" class="homework-list" aria-live="polite"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: SÖZ HAKKI MENÜSÜ ==================== -->
+      <section id="view-soz-hakki" class="view-section" aria-labelledby="pickerHeading">
+        <div class="page-intro">
+          <div class="intro-copy">
+            <p class="kicker">Sınıf İçi Katılım · Rastgele Seçici</p>
+            <h1 id="pickerHeading" class="page-title">Söz Hakkı Menüsü</h1>
+            <p class="page-desc">
+              Parmak kaldıran öğrencileri işaretleyin ve "Rastgele Seç" ile adil biçimde söz hakkı verin.
+            </p>
+          </div>
+
+          <div class="intro-controls">
+            <div class="segmented" role="group" aria-label="Seçim modu">
+              <button type="button" class="segmented-btn active" id="pickModeRaisedBtn">
+                Parmak Kaldıranlardan Seç
+              </button>
+              <button type="button" class="segmented-btn" id="pickModeAllBtn">
+                Tüm Sınıftan (Parmak Kontrolü)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="picker-top-grid">
+          <!-- Primary Interactive Stage -->
+          <div class="stage-panel">
+            <div class="stage-meta-line" id="pickerMetaLine"></div>
+
+            <div class="stage-spotlight" id="stageSpotlight" aria-live="polite">
+              <div class="spotlight-kicker" id="spotlightKicker">Seçime hazır</div>
+              <div class="spotlight-name" id="spotlightName">Bir öğrenci seçin</div>
+              <p class="spotlight-sub" id="spotlightSub">
+                Aşağıdaki sınıf listesinden parmak kaldıran öğrencileri belirleyip seçim butonuna basın.
+              </p>
+              <div class="spotlight-followup" id="spotlightFollowup"></div>
+            </div>
+
+            <div>
+              <div class="stage-primary-bar">
+                <button type="button" class="btn btn-primary btn-lg" id="pickRandomBtn">
+                  <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+                    <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+                    <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+                    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                  </svg>
+                  <span id="pickRandomBtnLabel">Rastgele Öğrenci Seç</span>
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="randomizeHandsQuickBtn">
+                  Parmakları Rastgele Dağıt
+                </button>
+              </div>
+
+              <div class="stage-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fairRotationCheck" checked />
+                  <span>Söz alanları bu turda tekrar seçme</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="soundEnabledCheck" checked />
+                  <span>Seçim sesi açık</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Control & History Deck -->
+          <aside class="deck-panel" aria-label="Sınıf kontrolleri ve söz alanlar">
+            <div>
+              <h2 class="deck-section-title">Hızlı Parmak Kontrolü</h2>
+              <div class="deck-buttons">
+                <button type="button" class="btn btn-secondary" id="raiseAllHandsBtn">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Tüm Sınıf Parmak Kaldırsın</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="lowerAllHandsBtn">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  <span>Tüm Parmakları İndir</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="deck-divider"></div>
+
+            <div>
+              <div class="history-header">
+                <h2 class="deck-section-title" style="margin-bottom: 0">Bu Derste Söz Alanlar</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="resetRoundBtn">Turu Sıfırla</button>
+              </div>
+              <ul class="history-list" id="spokenHistoryList"></ul>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 20-Student Interactive Grid -->
+        <div class="classroom-section-head">
+          <h2>Sınıf Listesi ve Parmak Durumu</h2>
+          <span class="classroom-hint">Parmak kaldırmak veya indirmek için öğrenci kartına tıklayın.</span>
+        </div>
+        <div class="student-grid" id="studentGrid"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: SINIF LİSTESİ ==================== -->
+      <section id="view-sinif" class="view-section" aria-labelledby="rosterHeading">
+        <div class="page-intro">
+          <div class="intro-copy">
+            <p class="kicker">Sınıf Yönetimi · 20 Öğrenci</p>
+            <h1 id="rosterHeading" class="page-title">Sınıf Listesi</h1>
+            <p class="page-desc">
+              Söz hakkı menüsünde yer alan öğrencileri düzenleyin, yeni öğrenci ekleyin veya sınıf listenizi toplu olarak yapıştırın.
+            </p>
+          </div>
+          <div class="intro-controls">
+            <button type="button" class="btn btn-secondary" id="resetCountsBtn">Söz Sayaçlarını Sıfırla</button>
+            <button type="button" class="btn btn-secondary" id="restoreDefaultStudentsBtn">
+              20 Örnek Öğrenciyi Yükle
+            </button>
+          </div>
+        </div>
+
+        <div class="roster-layout">
+          <div class="table-card">
+            <table class="roster-table">
+              <thead>
+                <tr>
+                  <th style="width: 68px">No</th>
+                  <th>Öğrenci Adı Soyadı</th>
+                  <th style="width: 150px">Parmak Durumu</th>
+                  <th style="width: 120px">Söz Hakkı</th>
+                  <th style="width: 90px; text-align: right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="rosterTableBody"></tbody>
+            </table>
+          </div>
+
+          <aside class="roster-side-panel">
+            <div>
+              <h2 class="deck-section-title">Yeni Öğrenci Ekle</h2>
+              <form id="addStudentForm" class="inline-add-row">
+                <label class="sr-only" for="newStudentNameInput">Öğrenci Adı Soyadı</label>
+                <input
+                  id="newStudentNameInput"
+                  class="input"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Örn: Selin Yılmaz"
+                  required
+                />
+                <button type="submit" class="btn btn-primary">Ekle</button>
+              </form>
+            </div>
+
+            <div class="deck-divider"></div>
+
+            <div>
+              <h2 class="deck-section-title">Toplu Liste Yapıştır</h2>
+              <p class="classroom-hint" style="margin-bottom: 10px">
+                Her satıra bir öğrenci adı yazarak tüm sınıfı tek seferde güncelleyebilirsiniz.
+              </p>
+              <textarea
+                id="bulkStudentsInput"
+                class="textarea"
+                rows="8"
+                placeholder="Ada Yılmaz&#10;Kerem Demir&#10;Zeynep Kaya..."
+              ></textarea>
+              <div style="margin-top: 10px; display: flex; justify-content: flex-end">
+                <button type="button" class="btn btn-secondary" id="applyBulkStudentsBtn">
+                  Listeyi Güncelle
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Gönül Gençyılmaz · Öğretmen Portalı</span>
+        <div class="footer-actions">
+          <button type="button" class="footer-link" id="exportDataBtn">Verileri Yedekle (JSON)</button>
+          <span aria-hidden="true">·</span>
+          <label class="footer-link" style="cursor: pointer">
+            Yedek Yükle
+            <input type="file" id="importDataInput" accept="application/json,.json" hidden />
+          </label>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var STORAGE_KEY = 'gonul_gencyilmaz_portal_v1';
+
+        var DEFAULT_STUDENT_NAMES = [
+          'Ada Yılmaz',
+          'Kerem Demir',
+          'Zeynep Kaya',
+          'Eymen Çelik',
+          'Elif Arslan',
+          'Miraç Şahin',
+          'Defne Aydın',
+          'Çınar Özdemir',
+          'Azra Koç',
+          'Poyraz Yıldız',
+          'Eylül Öztürk',
+          'Aras Doğan',
+          'Masal Kılıç',
+          'Kuzey Aslan',
+          'Nehir Çetin',
+          'Ömer Faruk Aksoy',
+          'Beren Kurt',
+          'Atlas Yüksel',
+          'İpek Polat',
+          'Mert Can Erdoğan'
+        ];
+
+        var INITIAL_RAISED_INDEXES = [0, 2, 4, 6, 8, 10, 13, 16, 18];
+
+        function pad2(n) {
+          return String(n).padStart(2, '0');
+        }
+
+        function addDays(baseDate, days) {
+          var d = new Date(baseDate.getTime());
+          d.setDate(d.getDate() + days);
+          return d;
+        }
+
+        function toDateInputValue(d) {
+          return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        }
+
+        function getWeekLabel(dateObj) {
+          var d = new Date(dateObj.getTime());
+          var day = d.getDay();
+          var diffToMonday = day === 0 ? -6 : 1 - day;
+          var monday = addDays(d, diffToMonday);
+          var sunday = addDays(monday, 6);
+          var months = [
+            'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+            'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+          ];
+          if (monday.getMonth() === sunday.getMonth()) {
+            return monday.getDate() + ' – ' + sunday.getDate() + ' ' + months[monday.getMonth()];
+          }
+          return (
+            monday.getDate() + ' ' + months[monday.getMonth()] +
+            ' – ' +
+            sunday.getDate() + ' ' + months[sunday.getMonth()]
+          );
+        }
+
+        function buildDefaultHomeworks() {
+          var today = new Date();
+          var thisWeek = getWeekLabel(today);
+          var nextWeek = getWeekLabel(addDays(today, 7));
+
+          return [
+            {
+              id: 'hw-1',
+              title: 'Kesirlerle Toplama ve Çıkarma Çalışma Kağıdı',
+              subject: 'Matematik',
+              week: thisWeek,
+              dueDate: toDateInputValue(addDays(today, 2)),
+              dueTime: '18:00',
+              reminder: '1 gün önce',
+              description:
+                'Ders kitabı sayfa 84-87 arasındaki alıştırmalar çözülecek. Paydası eşit olmayan kesirlerde genişletme adımları deftere düzenli şekilde yazılacak.',
+              completed: false
+            },
+            {
+              id: 'hw-2',
+              title: 'Haftalık Okuma Günlüğü ve Metin Özeti',
+              subject: 'Türkçe',
+              week: thisWeek,
+              dueDate: toDateInputValue(addDays(today, 4)),
+              dueTime: '17:30',
+              reminder: '1 gün önce',
+              description:
+                'Seçilen hikâye kitabından en az 40 sayfa okunacak. Ana fikir, yardımcı fikirler ve en beğendiğiniz 5 yeni kelime okuma defterine not edilecek.',
+              completed: false
+            },
+            {
+              id: 'hw-3',
+              title: 'Maddenin Halleri Gözlem Tablosu',
+              subject: 'Fen Bilimleri',
+              week: thisWeek,
+              dueDate: toDateInputValue(addDays(today, 5)),
+              dueTime: '19:00',
+              reminder: '3 saat önce',
+              description:
+                'Evde gözlemlenen katı, sıvı ve gaz örneklerinden beşer adet listelenecek. Hâl değişimi örnekleri kısa açıklamalarla tabloya işlenecek.',
+              completed: false
+            },
+            {
+              id: 'hw-4',
+              title: 'Çevremizdeki Doğal ve Beşerî Unsurlar Sunumu',
+              subject: 'Sosyal Bilgiler',
+              week: nextWeek,
+              dueDate: toDateInputValue(addDays(today, 8)),
+              dueTime: '18:00',
+              reminder: '1 gün önce',
+              description:
+                'Yaşadığımız şehirdeki 3 doğal ve 3 beşerî unsur seçilerek bir sayfalık kısa tanıtım kartı hazırlanacak. Gelecek hafta sınıfta paylaşılacak.',
+              completed: false
+            }
+          ];
+        }
+
+        function buildDefaultStudents() {
+          return DEFAULT_STUDENT_NAMES.map(function (name, idx) {
+            return {
+              id: 'st-' + (idx + 1),
+              name: name,
+              handRaised: INITIAL_RAISED_INDEXES.indexOf(idx) !== -1,
+              spokenCount: 0
+            };
+          });
+        }
+
+        function safeStorageGet(key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function safeStorageSet(key, value) {
+          try {
+            window.localStorage.setItem(key, value);
+          } catch (e) {
+            /* Graceful fallback in private mode / restricted iframe */
+          }
+        }
+
+        function encodeSharePayload(data) {
+          var json = JSON.stringify(data);
+          var bytes = new TextEncoder().encode(json);
+          var binary = '';
+          for (var i = 0; i < bytes.length; i++) {
+            binary += String.fromCharCode(bytes[i]);
+          }
+          return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeSharePayload(encoded) {
+          try {
+            var base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) base64 += '=';
+            var binary = atob(base64);
+            var bytes = new Uint8Array(binary.length);
+            for (var i = 0; i < binary.length; i++) {
+              bytes[i] = binary.charCodeAt(i);
+            }
+            var json = new TextDecoder().decode(bytes);
+            return JSON.parse(json);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function escapeHtml(str) {
+          return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        /* Application State */
+        var state = {
+          activeView: 'odevler',
+          viewRole: 'teacher', // 'teacher' | 'student'
+          isSharedView: false,
+          sharedHomeworks: null,
+          homeworks: [],
+          students: [],
+          subjectFilter: 'Tümü',
+          statusFilter: 'active',
+          searchQuery: '',
+          confirmDeleteHwId: null,
+
+          /* Speaking picker state */
+          pickMode: 'raised', // 'raised' | 'all'
+          fairRotation: true,
+          soundEnabled: true,
+          isSpinning: false,
+          highlightedStudentId: null,
+          selectedStudentId: null,
+          selectedOutcome: null, // 'granted' | 'skipped' | null
+          spokenRoundIds: [],
+          spokenHistory: []
+        };
+
+        function loadState() {
+          var savedRaw = safeStorageGet(STORAGE_KEY);
+          if (savedRaw) {
+            try {
+              var parsed = JSON.parse(savedRaw);
+              if (Array.isArray(parsed.homeworks)) {
+                state.homeworks = parsed.homeworks;
+              }
+              if (Array.isArray(parsed.students) && parsed.students.length > 0) {
+                state.students = parsed.students;
+              }
+            } catch (e) {
+              /* Ignore corrupt storage */
+            }
+          }
+          if (!state.homeworks.length) {
+            state.homeworks = buildDefaultHomeworks();
+          }
+          if (!state.students.length) {
+            state.students = buildDefaultStudents();
+          }
+          checkHashForSharedData();
+        }
+
+        function saveState() {
+          safeStorageSet(
+            STORAGE_KEY,
+            JSON.stringify({
+              homeworks: state.homeworks,
+              students: state.students
+            })
+          );
+        }
+
+        function checkHashForSharedData() {
+          var hash = window.location.hash || '';
+          if (hash.indexOf('#ogrenci=') === 0) {
+            var token = hash.slice('#ogrenci='.length);
+            var decoded = decodeSharePayload(token);
+            if (Array.isArray(decoded)) {
+              state.isSharedView = true;
+              state.sharedHomeworks = decoded;
+              state.viewRole = 'student';
+              state.activeView = 'odevler';
+              return;
+            }
+          }
+          if (hash === '#soz-hakki') {
+            state.activeView = 'soz-hakki';
+          } else if (hash === '#sinif') {
+            state.activeView = 'sinif';
+          } else {
+            state.activeView = 'odevler';
+          }
+        }
+
+        /* Toast Notifications */
+        function showToast(message) {
+          var region = document.getElementById('toastRegion');
+          var el = document.createElement('div');
+          el.className = 'toast';
+          el.textContent = message;
+          region.appendChild(el);
+          setTimeout(function () {
+            if (el.parentNode) {
+              el.parentNode.removeChild(el);
+            }
+          }, 3200);
+        }
+
+        /* Web Audio subtle tones (offline-safe, zero external files) */
+        var audioCtx = null;
+        function playTone(freq, durationMs, gainLevel, type) {
+          if (!state.soundEnabled) return;
+          try {
+            var AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextCtor) return;
+            if (!audioCtx) {
+              audioCtx = new AudioContextCtor();
+            }
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(gainLevel || 0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + durationMs / 1000);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + durationMs / 1000);
+          } catch (e) {
+            /* Audio blocked or unavailable */
+          }
+        }
+
+        function playSuccessChord() {
+          playTone(523.25, 220, 0.06, 'triangle');
+          setTimeout(function () {
+            playTone(659.25, 240, 0.06, 'triangle');
+          }, 80);
+          setTimeout(function () {
+            playTone(783.99, 340, 0.065, 'triangle');
+          }, 160);
+        }
+
+        function playSkipTone() {
+          playTone(330, 160, 0.05, 'sine');
+          setTimeout(function () {
+            playTone(277.18, 220, 0.05, 'sine');
+          }, 110);
+        }
+
+        /* Date & Calendar Utilities */
+        function parseDueDateTime(hw) {
+          var dateParts = (hw.dueDate || '').split('-');
+          var timeParts = (hw.dueTime || '18:00').split(':');
+          var y = parseInt(dateParts[0], 10) || new Date().getFullYear();
+          var m = (parseInt(dateParts[1], 10) || 1) - 1;
+          var d = parseInt(dateParts[2], 10) || 1;
+          var hh = parseInt(timeParts[0], 10) || 18;
+          var mm = parseInt(timeParts[1], 10) || 0;
+          return new Date(y, m, d, hh, mm, 0);
+        }
+
+        function formatTurkishDue(hw) {
+          var dt = parseDueDateTime(hw);
+          var months = [
+            'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+            'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+          ];
+          var days = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+          return (
+            dt.getDate() +
+            ' ' +
+            months[dt.getMonth()] +
+            ' ' +
+            days[dt.getDay()] +
+            ', ' +
+            pad2(dt.getHours()) +
+            ':' +
+            pad2(dt.getMinutes())
+          );
+        }
+
+        function getCountdownMeta(hw) {
+          if (hw.completed) {
+            return { text: 'Tamamlandı', cls: 'hw-done-text' };
+          }
+          var now = new Date();
+          var due = parseDueDateTime(hw);
+          var diffMs = due.getTime() - now.getTime();
+          if (diffMs < 0) {
+            return { text: 'Teslim süresi geçti', cls: 'hw-overdue' };
+          }
+          var diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+          var diffDays = Math.floor(diffHours / 24);
+          if (diffDays === 0) {
+            return {
+              text: diffHours <= 1 ? '1 saatten az kaldı' : 'Bugün (' + diffHours + ' saat kaldı)',
+              cls: 'hw-due-soon'
+            };
+          }
+          if (diffDays === 1) {
+            return { text: 'Yarın teslim', cls: 'hw-due-soon' };
+          }
+          return { text: diffDays + ' gün kaldı', cls: '' };
+        }
+
+        function formatCalendarStamp(dt) {
+          return (
+            dt.getFullYear() +
+            pad2(dt.getMonth() + 1) +
+            pad2(dt.getDate()) +
+            'T' +
+            pad2(dt.getHours()) +
+            pad2(dt.getMinutes()) +
+            '00'
+          );
+        }
+
+        function buildGoogleCalendarUrl(hw) {
+          var due = parseDueDateTime(hw);
+          var start = new Date(due.getTime() - 60 * 60 * 1000); // 1 hour block ending at due time
+          var dates = formatCalendarStamp(start) + '/' + formatCalendarStamp(due);
+          var title = '[' + hw.subject + '] ' + hw.title;
+          var details =
+            hw.description +
+            '\n\nDers: ' +
+            hw.subject +
+            '\nHafta: ' +
+            (hw.week || '-') +
+            '\nÖğretmen: Gönül Gençyılmaz' +
+            '\nÖnerilen Hatırlatma: ' +
+            (hw.reminder || '1 gün önce');
+
+          var params = new URLSearchParams({
+            action: 'TEMPLATE',
+            text: title,
+            dates: dates,
+            details: details,
+            location: 'Gönül Gençyılmaz Öğretmen Portalı',
+            sf: 'true',
+            output: 'xml'
+          });
+          return 'https://calendar.google.com/calendar/render?' + params.toString();
+        }
+
+        function escapeIcsText(text) {
+          return String(text || '')
+            .replace(/\\/g, '\\\\')
+            .replace(/\n/g, '\\n')
+            .replace(/,/g, '\\,')
+            .replace(/;/g, '\\;');
+        }
+
+        function buildIcsEventBlock(hw) {
+          var due = parseDueDateTime(hw);
+          var start = new Date(due.getTime() - 60 * 60 * 1000);
+          var nowStamp = formatCalendarStamp(new Date());
+          var trigger = '-P1D';
+          if (hw.reminder === '3 saat önce') trigger = '-PT3H';
+          else if (hw.reminder === '1 saat önce') trigger = '-PT1H';
+
+          return [
+            'BEGIN:VEVENT',
+            'UID:' + hw.id + '@gonulgencyilmaz.portal',
+            'DTSTAMP:' + nowStamp,
+            'DTSTART:' + formatCalendarStamp(start),
+            'DTEND:' + formatCalendarStamp(due),
+            'SUMMARY:' + escapeIcsText('[' + hw.subject + '] ' + hw.title),
+            'DESCRIPTION:' +
+              escapeIcsText(hw.description + '\nÖğretmen: Gönül Gençyılmaz'),
+            'LOCATION:Gönül Gençyılmaz Öğretmen Portalı',
+            'BEGIN:VALARM',
+            'TRIGGER:' + trigger,
+            'ACTION:DISPLAY',
+            'DESCRIPTION:' + escapeIcsText('Ödev Hatırlatması: ' + hw.title),
+            'END:VALARM',
+            'BEGIN:VALARM',
+            'TRIGGER:-PT1H',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:' + escapeIcsText('Teslime 1 saat kaldı: ' + hw.title),
+            'END:VALARM',
+            'END:VEVENT'
+          ].join('\r\n');
+        }
+
+        function downloadIcsFile(hwList, filename) {
+          if (!hwList.length) {
+            showToast('İndirilecek aktif ödev bulunmuyor.');
+            return;
+          }
+          var lines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Gonul Gencyilmaz//Ogretmen Portali//TR',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH'
+          ];
+          hwList.forEach(function (hw) {
+            lines.push(buildIcsEventBlock(hw));
+          });
+          lines.push('END:VCALENDAR');
+
+          var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+          showToast('Takvim hatırlatma dosyası (.ics) indirildi.');
+        }
+
+        /* ==================== RENDERING ==================== */
+        function getDisplayedHomeworks() {
+          return state.isSharedView && state.sharedHomeworks
+            ? state.sharedHomeworks
+            : state.homeworks;
+        }
+
+        function switchView(viewName) {
+          state.activeView = viewName;
+          var sections = document.querySelectorAll('.view-section');
+          sections.forEach(function (sec) {
+            sec.classList.toggle('active', sec.id === 'view-' + viewName);
+          });
+          var navLinks = document.querySelectorAll('.nav-link');
+          navLinks.forEach(function (link) {
+            if (link.getAttribute('data-nav') === viewName) {
+              link.setAttribute('aria-current', 'page');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+          if (!state.isSharedView) {
+            try {
+              history.replaceState(null, '', '#' + viewName);
+            } catch (e) {
+              /* Ignore on file:// */
+            }
+          }
+          if (viewName === 'odevler') renderHomeworks();
+          if (viewName === 'soz-hakki') renderPicker();
+          if (viewName === 'sinif') renderRoster();
+        }
+
+        /* --- View 1: Homeworks --- */
+        function renderHomeworks() {
+          var isStudent = state.viewRole === 'student' || state.isSharedView;
+          var allList = getDisplayedHomeworks();
+
+          var sharedBanner = document.getElementById('sharedModeBanner');
+          sharedBanner.hidden = !state.isSharedView;
+
+          var headerAddBtn = document.getElementById('headerAddHwBtn');
+          headerAddBtn.style.visibility = state.isSharedView ? 'hidden' : 'visible';
+
+          document.getElementById('modeTeacherBtn').classList.toggle('active', !isStudent);
+          document.getElementById('modeStudentBtn').classList.toggle('active', isStudent);
+          document.getElementById('copyShareLinkBtn').hidden = state.isSharedView;
+
+          if (isStudent) {
+            document.getElementById('hwFormPanel').hidden = true;
+          }
+
+          // Build subject filter buttons
+          var subjects = ['Tümü'];
+          allList.forEach(function (hw) {
+            if (hw.subject && subjects.indexOf(hw.subject) === -1) {
+              subjects.push(hw.subject);
+            }
+          });
+          if (subjects.indexOf(state.subjectFilter) === -1) {
+            state.subjectFilter = 'Tümü';
+          }
+
+          var subjectWrap = document.getElementById('subjectFilters');
+          subjectWrap.innerHTML = subjects
+            .map(function (subj) {
+              var activeClass = subj === state.subjectFilter ? ' active' : '';
+              return (
+                '<button type="button" class="segmented-btn' +
+                activeClass +
+                '" data-subject="' +
+                escapeHtml(subj) +
+                '">' +
+                escapeHtml(subj) +
+                '</button>'
+              );
+            })
+            .join('');
+
+          // Status filter buttons
+          var statusBtns = document.querySelectorAll('#statusFilters .segmented-btn');
+          statusBtns.forEach(function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-status') === state.statusFilter);
+          });
+
+          // Filter & sort homeworks by soonest due date
+          var q = state.searchQuery.trim().toLowerCase();
+          var filtered = allList
+            .filter(function (hw) {
+              if (state.subjectFilter !== 'Tümü' && hw.subject !== state.subjectFilter) {
+                return false;
+              }
+              if (state.statusFilter === 'active' && hw.completed) return false;
+              if (state.statusFilter === 'completed' && !hw.completed) return false;
+              if (q) {
+                var hay = (hw.title + ' ' + hw.description + ' ' + hw.subject + ' ' + (hw.week || '')).toLowerCase();
+                if (hay.indexOf(q) === -1) return false;
+              }
+              return true;
+            })
+            .slice()
+            .sort(function (a, b) {
+              return parseDueDateTime(a).getTime() - parseDueDateTime(b).getTime();
+            });
+
+          var activeCount = allList.filter(function (h) {
+            return !h.completed;
+          }).length;
+          var completedCount = allList.length - activeCount;
+
+          document.getElementById('hwSummaryLine').innerHTML =
+            '<span><strong class="tabular">' +
+            filtered.length +
+            '</strong> ödev gösteriliyor<span class="meta-sep">·</span><span class="tabular">' +
+            activeCount +
+            '</span> aktif<span class="meta-sep">·</span><span class="tabular">' +
+            completedCount +
+            '</span> tamamlanan</span>' +
+            '<span>Google Takvim bağlantısı öğrencinin kendi takvimine bildirim ekler.</span>';
+
+          var listEl = document.getElementById('homeworkList');
+          if (!filtered.length) {
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+              '<h3>Gösterilecek ödev bulunamadı</h3>' +
+              '<p>Seçili filtrelere uygun haftalık ödev yok. Filtreleri temizleyebilir veya yeni bir ödev ekleyebilirsiniz.</p>' +
+              (!isStudent
+                ? '<button type="button" class="btn btn-primary" data-action="open-new-hw">Yeni Ödev Ekle</button>'
+                : '') +
+              '</div>';
+            return;
+          }
+
+          listEl.innerHTML = filtered
+            .map(function (hw) {
+              var countdown = getCountdownMeta(hw);
+              var gcalUrl = buildGoogleCalendarUrl(hw);
+              var isConfirming = state.confirmDeleteHwId === hw.id;
+
+              var teacherControlsHtml = '';
+              if (!isStudent) {
+                if (isConfirming) {
+                  teacherControlsHtml =
+                    '<div class="hw-teacher-group">' +
+                    '<span class="confirm-inline">Silinsin mi?' +
+                    '<button type="button" class="btn btn-danger btn-sm" data-action="confirm-delete-hw" data-id="' +
+                    escapeHtml(hw.id) +
+                    '">Evet, Sil</button>' +
+                    '<button type="button" class="btn btn-ghost btn-sm" data-action="cancel-delete-hw">Vazgeç</button>' +
+                    '</span></div>';
+                } else {
+                  teacherControlsHtml =
+                    '<div class="hw-teacher-group">' +
+                    '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-complete-hw" data-id="' +
+                    escapeHtml(hw.id) +
+                    '">' +
+                    (hw.completed ? 'Aktife Al' : 'Tamamlandı') +
+                    '</button>' +
+                    '<button type="button" class="btn btn-ghost btn-sm" data-action="edit-hw" data-id="' +
+                    escapeHtml(hw.id) +
+                    '">Düzenle</button>' +
+                    '<button type="button" class="btn btn-danger-ghost btn-sm" data-action="ask-delete-hw" data-id="' +
+                    escapeHtml(hw.id) +
+                    '">Sil</button>' +
+                    '</div>';
+                }
+              }
+
+              return (
+                '<article class="homework-row' +
+                (hw.completed ? ' is-completed' : '') +
+                '">' +
+                '<div>' +
+                '<div class="hw-meta">' +
+                '<span class="hw-subject">' +
+                escapeHtml(hw.subject) +
+                '</span>' +
+                (hw.week
+                  ? '<span class="meta-sep">·</span><span>' + escapeHtml(hw.week) + '</span>'
+                  : '') +
+                '<span class="meta-sep">·</span><span class="tabular">Teslim: ' +
+                escapeHtml(formatTurkishDue(hw)) +
+                '</span>' +
+                '<span class="meta-sep">·</span><span class="' +
+                countdown.cls +
+                '">' +
+                escapeHtml(countdown.text) +
+                '</span>' +
+                '</div>' +
+                '<h3 class="hw-title">' +
+                escapeHtml(hw.title) +
+                '</h3>' +
+                '<p class="hw-desc">' +
+                escapeHtml(hw.description) +
+                '</p>' +
+                '<p class="hw-note">Hatırlatma önerisi: Teslimden ' +
+                escapeHtml(hw.reminder || '1 gün önce') +
+                '</p>' +
+                '</div>' +
+                '<div class="hw-actions">' +
+                '<div class="hw-calendar-group">' +
+                '<a class="btn btn-primary" href="' +
+                escapeHtml(gcalUrl) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' +
+                '<rect x="3" y="4" width="18" height="18" rx="2" ry="2" />' +
+                '<line x1="16" y1="2" x2="16" y2="6" />' +
+                '<line x1="8" y1="2" x2="8" y2="6" />' +
+                '<line x1="3" y1="10" x2="21" y2="10" />' +
+                '</svg>' +
+                '<span>Google Takvime Ekle</span>' +
+                '</a>' +
+                '<button type="button" class="btn btn-secondary" data-action="download-ics" data-id="' +
+                escapeHtml(hw.id) +
+                '" title="Apple, Outlook ve Google Takvim için hatırlatmalı .ics indir">' +
+                '<span>.ics İndir</span>' +
+                '</button>' +
+                '</div>' +
+                teacherControlsHtml +
+                '</div>' +
+                '</article>'
+              );
+            })
+            .join('');
+        }
+
+        function openHomeworkForm(hwToEdit) {
+          state.viewRole = 'teacher';
+          var panel = document.getElementById('hwFormPanel');
+          var heading = document.getElementById('hwFormHeading');
+          var submitBtn = document.getElementById('submitHwBtn');
+          var editIdInput = document.getElementById('hwEditId');
+
+          if (hwToEdit) {
+            heading.textContent = 'Ödevi Düzenle';
+            submitBtn.textContent = 'Değişiklikleri Kaydet';
+            editIdInput.value = hwToEdit.id;
+            document.getElementById('hwTitleInput').value = hwToEdit.title;
+            document.getElementById('hwSubjectInput').value = hwToEdit.subject;
+            document.getElementById('hwWeekInput').value = hwToEdit.week || '';
+            document.getElementById('hwDueDateInput').value = hwToEdit.dueDate;
+            document.getElementById('hwDueTimeInput').value = hwToEdit.dueTime || '18:00';
+            document.getElementById('hwReminderInput').value = hwToEdit.reminder || '1 gün önce';
+            document.getElementById('hwDescInput').value = hwToEdit.description;
+          } else {
+            heading.textContent = 'Yeni Haftalık Ödev Ekle';
+            submitBtn.textContent = 'Ödevi Kaydet';
+            editIdInput.value = '';
+            document.getElementById('hwForm').reset();
+            var defaultDue = addDays(new Date(), 3);
+            document.getElementById('hwDueDateInput').value = toDateInputValue(defaultDue);
+            document.getElementById('hwDueTimeInput').value = '18:00';
+            document.getElementById('hwWeekInput').value = getWeekLabel(new Date());
+          }
+
+          panel.hidden = false;
+          renderHomeworks();
+          document.getElementById('hwTitleInput').focus();
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        /* --- View 2: Speaking Turn Picker --- */
+        function getEligiblePool() {
+          var pool = state.students.filter(function (st) {
+            if (state.pickMode === 'raised' && !st.handRaised) return false;
+            return true;
+          });
+          if (state.fairRotation) {
+            var notSpokenYet = pool.filter(function (st) {
+              return state.spokenRoundIds.indexOf(st.id) === -1;
+            });
+            if (notSpokenYet.length > 0) {
+              return notSpokenYet;
+            }
+          }
+          return pool;
+        }
+
+        function renderPicker() {
+          var total = state.students.length;
+          var raisedCount = state.students.filter(function (s) {
+            return s.handRaised;
+          }).length;
+          var spokenCount = state.spokenRoundIds.length;
+
+          document.getElementById('pickModeRaisedBtn').classList.toggle('active', state.pickMode === 'raised');
+          document.getElementById('pickModeAllBtn').classList.toggle('active', state.pickMode === 'all');
+
+          document.getElementById('pickerMetaLine').innerHTML =
+            '<span>Toplam <strong class="tabular">' +
+            total +
+            '</strong> öğrenci<span class="meta-sep">·</span>Parmak kaldıran: <strong class="tabular">' +
+            raisedCount +
+            '</strong><span class="meta-sep">·</span>Bu turda söz alan: <strong class="tabular">' +
+            spokenCount +
+            '</strong></span>' +
+            '<span>' +
+            (state.pickMode === 'raised'
+              ? 'Mod: Yalnızca parmak kaldıranlar'
+              : 'Mod: Tüm sınıftan seçim + parmak kontrolü') +
+            '</span>';
+
+          var pickBtn = document.getElementById('pickRandomBtn');
+          var pickBtnLabel = document.getElementById('pickRandomBtnLabel');
+          pickBtn.disabled = state.isSpinning || total === 0 || (state.pickMode === 'raised' && raisedCount === 0);
+          pickBtnLabel.textContent = state.isSpinning ? 'Seçiliyor...' : 'Rastgele Öğrenci Seç';
+
+          // Spotlight rendering
+          var spotlight = document.getElementById('stageSpotlight');
+          var kicker = document.getElementById('spotlightKicker');
+          var nameEl = document.getElementById('spotlightName');
+          var subEl = document.getElementById('spotlightSub');
+          var followupEl = document.getElementById('spotlightFollowup');
+
+          spotlight.classList.remove('state-spinning', 'state-granted', 'state-skipped');
+          followupEl.innerHTML = '';
+
+          if (state.isSpinning && state.highlightedStudentId) {
+            var rollingStudent = findStudent(state.highlightedStudentId);
+            spotlight.classList.add('state-spinning');
+            kicker.textContent = 'Rastgele öğrenci seçiliyor...';
+            nameEl.textContent = rollingStudent ? rollingStudent.name : '...';
+            subEl.textContent =
+              state.pickMode === 'raised'
+                ? 'Parmak kaldıran öğrenciler arasından belirleniyor.'
+                : 'Sınıftan rastgele bir öğrenci seçilip parmak durumu kontrol ediliyor.';
+          } else if (state.selectedStudentId && state.selectedOutcome === 'granted') {
+            var winner = findStudent(state.selectedStudentId);
+            var winnerIdx = findStudentIndex(state.selectedStudentId);
+            spotlight.classList.add('state-granted');
+            kicker.innerHTML =
+              '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>' +
+              '<span>Parmak kaldırıyor — Söz hakkı verildi</span>';
+            nameEl.textContent = winner ? winner.name : '';
+            subEl.innerHTML =
+              'Öğrenci No: <span class="tabular">' +
+              pad2(winnerIdx + 1) +
+              '</span> · Toplam söz hakkı: <span class="tabular">' +
+              (winner ? winner.spokenCount : 0) +
+              '</span>';
+            if (winner && winner.handRaised) {
+              followupEl.innerHTML =
+                '<button type="button" class="btn btn-secondary btn-sm" id="completeTurnBtn">Sözünü Tamamladı (Parmağı İndir)</button>';
+            }
+          } else if (state.selectedStudentId && state.selectedOutcome === 'skipped') {
+            var skipped = findStudent(state.selectedStudentId);
+            var skippedIdx = findStudentIndex(state.selectedStudentId);
+            spotlight.classList.add('state-skipped');
+            kicker.innerHTML =
+              '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>' +
+              '<span>Parmak kaldırmıyor — Söz hakkı verilmedi</span>';
+            nameEl.textContent = skipped ? skipped.name : '';
+            subEl.innerHTML =
+              'Öğrenci No: <span class="tabular">' +
+              pad2(skippedIdx + 1) +
+              '</span> şu an parmak kaldırmıyor. Tekrar seçim yapabilir veya yine de söz verebilirsiniz.';
+            followupEl.innerHTML =
+              '<button type="button" class="btn btn-primary btn-sm" id="retryPickBtn">Tekrar Seç</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="grantAnywayBtn">Yine de Söz Ver</button>';
+          } else {
+            kicker.textContent =
+              state.pickMode === 'raised' && raisedCount === 0
+                ? 'Parmak kaldıran öğrenci yok'
+                : 'Seçime hazır';
+            nameEl.textContent =
+              state.pickMode === 'raised' && raisedCount === 0
+                ? 'Önce parmak kaldıranları seçin'
+                : 'Rastgele öğrenci seçin';
+            subEl.textContent =
+              state.pickMode === 'raised' && raisedCount === 0
+                ? 'Aşağıdaki listeden öğrencilerin üzerine tıklayarak veya "Parmakları Rastgele Dağıt" ile parmak kaldıranları belirleyin.'
+                : 'Parmak kaldıran öğrenciler arasından adil ve hızlı şekilde söz hakkı verin.';
+          }
+
+          // History list
+          var historyEl = document.getElementById('spokenHistoryList');
+          if (!state.spokenHistory.length) {
+            historyEl.innerHTML = '<li class="history-empty">Bu derste henüz kimseye söz hakkı verilmedi.</li>';
+          } else {
+            historyEl.innerHTML = state.spokenHistory
+              .slice()
+              .reverse()
+              .map(function (entry, i) {
+                var orderNum = state.spokenHistory.length - i;
+                return (
+                  '<li class="history-item">' +
+                  '<span><span class="tabular" style="color:var(--ink-muted);margin-right:8px">' +
+                  pad2(orderNum) +
+                  '.</span>' +
+                  escapeHtml(entry.name) +
+                  '</span>' +
+                  '<span class="tabular" style="color:var(--ink-muted);font-size:0.78125rem">' +
+                  escapeHtml(entry.time) +
+                  '</span>' +
+                  '</li>'
+                );
+              })
+              .join('');
+          }
+
+          // 20-Student Grid
+          var gridEl = document.getElementById('studentGrid');
+          gridEl.innerHTML = state.students
+            .map(function (st, idx) {
+              var isHighlighting = state.isSpinning && state.highlightedStudentId === st.id;
+              var isWinner =
+                !state.isSpinning &&
+                state.selectedStudentId === st.id &&
+                state.selectedOutcome === 'granted';
+              var spokeThisRound = state.spokenRoundIds.indexOf(st.id) !== -1;
+
+              var cls = 'student-tile';
+              if (st.handRaised) cls += ' hand-raised';
+              if (isHighlighting) cls += ' is-highlighting';
+              if (isWinner) cls += ' is-winner';
+
+              var statusLabel = isWinner
+                ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span>Söz hakkı verildi</span>'
+                : st.handRaised
+                  ? '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Parmak kaldırıyor</span>'
+                  : '<span>Bekliyor</span>';
+
+              return (
+                '<button type="button" class="' +
+                cls +
+                '" data-toggle-hand="' +
+                escapeHtml(st.id) +
+                '" aria-pressed="' +
+                (st.handRaised ? 'true' : 'false') +
+                '">' +
+                '<div class="tile-top">' +
+                '<span class="tabular">No. ' +
+                pad2(idx + 1) +
+                '</span>' +
+                '<span class="tabular">' +
+                st.spokenCount +
+                ' söz</span>' +
+                '</div>' +
+                '<div class="tile-name">' +
+                escapeHtml(st.name) +
+                '</div>' +
+                '<div class="tile-status">' +
+                '<span class="tile-hand-label">' +
+                statusLabel +
+                '</span>' +
+                (spokeThisRound ? '<span>Söz aldı</span>' : '') +
+                '</div>' +
+                '</button>'
+              );
+            })
+            .join('');
+        }
+
+        function findStudent(id) {
+          for (var i = 0; i < state.students.length; i++) {
+            if (state.students[i].id === id) return state.students[i];
+          }
+          return null;
+        }
+
+        function findStudentIndex(id) {
+          for (var i = 0; i < state.students.length; i++) {
+            if (state.students[i].id === id) return i;
+          }
+          return -1;
+        }
+
+        function grantSpeakingTurn(student) {
+          student.spokenCount = (student.spokenCount || 0) + 1;
+          if (state.spokenRoundIds.indexOf(student.id) === -1) {
+            state.spokenRoundIds.push(student.id);
+          }
+          var now = new Date();
+          state.spokenHistory.push({
+            id: student.id,
+            name: student.name,
+            time: pad2(now.getHours()) + ':' + pad2(now.getMinutes())
+          });
+          state.selectedStudentId = student.id;
+          state.selectedOutcome = 'granted';
+          saveState();
+          playSuccessChord();
+          renderPicker();
+        }
+
+        function startRandomPick() {
+          if (state.isSpinning) return;
+          var pool = getEligiblePool();
+          if (!pool.length) {
+            showToast('Önce parmak kaldıran en az bir öğrenci seçin.');
+            return;
+          }
+
+          var chosen = pool[Math.floor(Math.random() * pool.length)];
+          var visualPool =
+            state.pickMode === 'raised'
+              ? state.students.filter(function (s) {
+                  return s.handRaised;
+                })
+              : state.students;
+          if (!visualPool.length) visualPool = pool;
+
+          var prefersReduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (prefersReduced || visualPool.length === 1) {
+            finalizePick(chosen);
+            return;
+          }
+
+          state.isSpinning = true;
+          state.selectedStudentId = null;
+          state.selectedOutcome = null;
+
+          var totalSteps = 16;
+          var step = 0;
+
+          function tick() {
+            step++;
+            if (step < totalSteps) {
+              var randomPreview = visualPool[Math.floor(Math.random() * visualPool.length)];
+              state.highlightedStudentId = randomPreview.id;
+              renderPicker();
+              playTone(380 + step * 18, 45, 0.03, 'sine');
+              var delay = 55 + Math.floor(step * step * 0.65);
+              setTimeout(tick, delay);
+            } else {
+              state.isSpinning = false;
+              state.highlightedStudentId = null;
+              finalizePick(chosen);
+            }
+          }
+
+          tick();
+        }
+
+        function finalizePick(chosen) {
+          if (chosen.handRaised) {
+            grantSpeakingTurn(chosen);
+          } else {
+            state.selectedStudentId = chosen.id;
+            state.selectedOutcome = 'skipped';
+            playSkipTone();
+            renderPicker();
+          }
+        }
+
+        /* --- View 3: Class Roster --- */
+        function renderRoster() {
+          var tbody = document.getElementById('rosterTableBody');
+          if (!state.students.length) {
+            tbody.innerHTML =
+              '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--ink-muted)">Sınıf listesi boş. Sağdaki panelden öğrenci ekleyebilirsiniz.</td></tr>';
+          } else {
+            tbody.innerHTML = state.students
+              .map(function (st, idx) {
+                return (
+                  '<tr>' +
+                  '<td class="tabular">' +
+                  pad2(idx + 1) +
+                  '</td>' +
+                  '<td style="font-weight:600">' +
+                  escapeHtml(st.name) +
+                  '</td>' +
+                  '<td style="color:' +
+                  (st.handRaised ? 'var(--hand-ink);font-weight:600' : 'var(--ink-muted)') +
+                  '">' +
+                  (st.handRaised ? 'Parmak kaldırıyor' : 'Bekliyor') +
+                  '</td>' +
+                  '<td class="tabular">' +
+                  st.spokenCount +
+                  ' kez</td>' +
+                  '<td style="text-align:right">' +
+                  '<button type="button" class="btn btn-danger-ghost btn-sm" data-delete-student="' +
+                  escapeHtml(st.id) +
+                  '">Sil</button>' +
+                  '</td>' +
+                  '</tr>'
+                );
+              })
+              .join('');
+          }
+
+          var bulkInput = document.getElementById('bulkStudentsInput');
+          if (document.activeElement !== bulkInput) {
+            bulkInput.value = state.students
+              .map(function (s) {
+                return s.name;
+              })
+              .join('\n');
+          }
+        }
+
+        /* ==================== EVENT WIRING ==================== */
+        function bindEvents() {
+          // Top Navigation
+          document.querySelectorAll('[data-nav]').forEach(function (el) {
+            el.addEventListener('click', function (e) {
+              e.preventDefault();
+              var target = el.getAttribute('data-nav');
+              switchView(target);
+            });
+          });
+
+          // Header Primary Action: + Ödev Ekle
+          document.getElementById('headerAddHwBtn').addEventListener('click', function () {
+            if (state.activeView !== 'odevler') {
+              switchView('odevler');
+            }
+            openHomeworkForm(null);
+          });
+
+          // Exit Shared Mode
+          document.getElementById('exitSharedModeBtn').addEventListener('click', function () {
+            state.isSharedView = false;
+            state.sharedHomeworks = null;
+            state.viewRole = 'teacher';
+            try {
+              history.replaceState(null, '', '#odevler');
+            } catch (e) {
+              window.location.hash = '#odevler';
+            }
+            renderHomeworks();
+            showToast('Öğretmen portalına dönüldü.');
+          });
+
+          // Teacher / Student View Mode Toggle
+          document.getElementById('modeTeacherBtn').addEventListener('click', function () {
+            state.viewRole = 'teacher';
+            renderHomeworks();
+          });
+
+          document.getElementById('modeStudentBtn').addEventListener('click', function () {
+            state.viewRole = 'student';
+            document.getElementById('hwFormPanel').hidden = true;
+            renderHomeworks();
+          });
+
+          // Copy Student Share Link
+          document.getElementById('copyShareLinkBtn').addEventListener('click', function () {
+            var activeList = state.homeworks.filter(function (h) {
+              return !h.completed;
+            });
+            var payload = activeList.length ? activeList : state.homeworks;
+            var encoded = encodeSharePayload(payload);
+            var baseUrl = window.location.href.split('#')[0];
+            var shareUrl = baseUrl + '#ogrenci=' + encoded;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard
+                .writeText(shareUrl)
+                .then(function () {
+                  showToast('Öğrenci paylaşım linki panoya kopyalandı.');
+                })
+                .catch(function () {
+                  fallbackCopy(shareUrl);
+                });
+            } else {
+              fallbackCopy(shareUrl);
+            }
+          });
+
+          function fallbackCopy(text) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('Öğrenci paylaşım linki kopyalandı.');
+            } catch (e) {
+              showToast('Link oluşturuldu ancak kopyalanamadı.');
+            }
+            document.body.removeChild(ta);
+          }
+
+          // Download All Active Week .ics
+          document.getElementById('downloadAllIcsBtn').addEventListener('click', function () {
+            var list = getDisplayedHomeworks().filter(function (h) {
+              return !h.completed;
+            });
+            downloadIcsFile(list, 'gonul-gencyilmaz-haftalik-odevler.ics');
+          });
+
+          // Homework Form Submit / Close
+          document.getElementById('closeHwFormBtn').addEventListener('click', function () {
+            document.getElementById('hwFormPanel').hidden = true;
+          });
+          document.getElementById('cancelHwFormBtn').addEventListener('click', function () {
+            document.getElementById('hwFormPanel').hidden = true;
+          });
+
+          document.getElementById('hwForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var editId = document.getElementById('hwEditId').value;
+            var title = document.getElementById('hwTitleInput').value.trim();
+            var subject = document.getElementById('hwSubjectInput').value;
+            var week = document.getElementById('hwWeekInput').value.trim();
+            var dueDate = document.getElementById('hwDueDateInput').value;
+            var dueTime = document.getElementById('hwDueTimeInput').value || '18:00';
+            var reminder = document.getElementById('hwReminderInput').value;
+            var description = document.getElementById('hwDescInput').value.trim();
+
+            if (!title || !dueDate || !description) return;
+
+            if (editId) {
+              state.homeworks = state.homeworks.map(function (hw) {
+                if (hw.id !== editId) return hw;
+                return {
+                  id: hw.id,
+                  title: title,
+                  subject: subject,
+                  week: week,
+                  dueDate: dueDate,
+                  dueTime: dueTime,
+                  reminder: reminder,
+                  description: description,
+                  completed: hw.completed
+                };
+              });
+              showToast('Ödev güncellendi.');
+            } else {
+              state.homeworks.unshift({
+                id: 'hw-' + Date.now(),
+                title: title,
+                subject: subject,
+                week: week || getWeekLabel(new Date()),
+                dueDate: dueDate,
+                dueTime: dueTime,
+                reminder: reminder,
+                description: description,
+                completed: false
+              });
+              state.statusFilter = 'active';
+              state.subjectFilter = 'Tümü';
+              showToast('Yeni haftalık ödev eklendi.');
+            }
+
+            saveState();
+            document.getElementById('hwFormPanel').hidden = true;
+            renderHomeworks();
+          });
+
+          // Homework Subject Filters
+          document.getElementById('subjectFilters').addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-subject]');
+            if (!btn) return;
+            state.subjectFilter = btn.getAttribute('data-subject');
+            renderHomeworks();
+          });
+
+          // Homework Status Filters
+          document.getElementById('statusFilters').addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-status]');
+            if (!btn) return;
+            state.statusFilter = btn.getAttribute('data-status');
+            renderHomeworks();
+          });
+
+          // Search input
+          document.getElementById('hwSearchInput').addEventListener('input', function (e) {
+            state.searchQuery = e.target.value;
+            renderHomeworks();
+          });
+
+          // Homework List Delegated Actions
+          document.getElementById('homeworkList').addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            var action = btn.getAttribute('data-action');
+            var id = btn.getAttribute('data-id');
+
+            if (action === 'open-new-hw') {
+              openHomeworkForm(null);
+              return;
+            }
+            if (action === 'download-ics') {
+              var targetHw = getDisplayedHomeworks().find(function (h) {
+                return h.id === id;
+              });
+              if (targetHw) {
+                var slug = targetHw.title
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, '-')
+                  .replace(/^-|-$/g, '')
+                  .slice(0, 32);
+                downloadIcsFile([targetHw], (slug || 'odev') + '.ics');
+              }
+              return;
+            }
+            if (action === 'toggle-complete-hw') {
+              state.homeworks = state.homeworks.map(function (h) {
+                return h.id === id ? Object.assign({}, h, { completed: !h.completed }) : h;
+              });
+              saveState();
+              renderHomeworks();
+              return;
+            }
+            if (action === 'edit-hw') {
+              var hwEdit = state.homeworks.find(function (h) {
+                return h.id === id;
+              });
+              if (hwEdit) openHomeworkForm(hwEdit);
+              return;
+            }
+            if (action === 'ask-delete-hw') {
+              state.confirmDeleteHwId = id;
+              renderHomeworks();
+              return;
+            }
+            if (action === 'cancel-delete-hw') {
+              state.confirmDeleteHwId = null;
+              renderHomeworks();
+              return;
+            }
+            if (action === 'confirm-delete-hw') {
+              state.homeworks = state.homeworks.filter(function (h) {
+                return h.id !== id;
+              });
+              state.confirmDeleteHwId = null;
+              saveState();
+              renderHomeworks();
+              showToast('Ödev silindi.');
+            }
+          });
+
+          /* --- View 2: Speaking Picker Events --- */
+          document.getElementById('pickModeRaisedBtn').addEventListener('click', function () {
+            state.pickMode = 'raised';
+            state.selectedStudentId = null;
+            state.selectedOutcome = null;
+            renderPicker();
+          });
+
+          document.getElementById('pickModeAllBtn').addEventListener('click', function () {
+            state.pickMode = 'all';
+            state.selectedStudentId = null;
+            state.selectedOutcome = null;
+            renderPicker();
+          });
+
+          document.getElementById('pickRandomBtn').addEventListener('click', startRandomPick);
+
+          document.getElementById('fairRotationCheck').addEventListener('change', function (e) {
+            state.fairRotation = e.target.checked;
+          });
+
+          document.getElementById('soundEnabledCheck').addEventListener('change', function (e) {
+            state.soundEnabled = e.target.checked;
+          });
+
+          document.getElementById('randomizeHandsQuickBtn').addEventListener('click', function () {
+            if (state.isSpinning) return;
+            var raisedTarget = Math.max(4, Math.min(state.students.length, 6 + Math.floor(Math.random() * 6)));
+            var indices = state.students.map(function (_, i) {
+              return i;
+            });
+            for (var i = indices.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = indices[i];
+              indices[i] = indices[j];
+              indices[j] = tmp;
+            }
+            var chosenSet = indices.slice(0, raisedTarget);
+            state.students.forEach(function (st, idx) {
+              st.handRaised = chosenSet.indexOf(idx) !== -1;
+            });
+            state.selectedStudentId = null;
+            state.selectedOutcome = null;
+            saveState();
+            renderPicker();
+            showToast(raisedTarget + ' öğrenci rastgele parmak kaldırdı.');
+          });
+
+          document.getElementById('raiseAllHandsBtn').addEventListener('click', function () {
+            if (state.isSpinning) return;
+            state.students.forEach(function (st) {
+              st.handRaised = true;
+            });
+            saveState();
+            renderPicker();
+            showToast('Tüm sınıf parmak kaldırdı.');
+          });
+
+          document.getElementById('lowerAllHandsBtn').addEventListener('click', function () {
+            if (state.isSpinning) return;
+            state.students.forEach(function (st) {
+              st.handRaised = false;
+            });
+            state.selectedStudentId = null;
+            state.selectedOutcome = null;
+            saveState();
+            renderPicker();
+            showToast('Tüm parmaklar indirildi.');
+          });
+
+          document.getElementById('resetRoundBtn').addEventListener('click', function () {
+            state.spokenRoundIds = [];
+            state.spokenHistory = [];
+            state.selectedStudentId = null;
+            state.selectedOutcome = null;
+            renderPicker();
+            showToast('Bu dersin söz hakkı turu sıfırlandı.');
+          });
+
+          document.getElementById('stageSpotlight').addEventListener('click', function (e) {
+            if (e.target.closest('#completeTurnBtn')) {
+              var st = findStudent(state.selectedStudentId);
+              if (st) {
+                st.handRaised = false;
+                saveState();
+                renderPicker();
+                showToast(st.name + ' sözünü tamamladı, parmağı indirildi.');
+              }
+            } else if (e.target.closest('#retryPickBtn')) {
+              startRandomPick();
+            } else if (e.target.closest('#grantAnywayBtn')) {
+              var target = findStudent(state.selectedStudentId);
+              if (target) {
+                grantSpeakingTurn(target);
+              }
+            }
+          });
+
+          document.getElementById('studentGrid').addEventListener('click', function (e) {
+            if (state.isSpinning) return;
+            var tile = e.target.closest('[data-toggle-hand]');
+            if (!tile) return;
+            var id = tile.getAttribute('data-toggle-hand');
+            var st = findStudent(id);
+            if (!st) return;
+            st.handRaised = !st.handRaised;
+            if (state.selectedStudentId === id && state.selectedOutcome === 'granted' && !st.handRaised) {
+              state.selectedStudentId = null;
+              state.selectedOutcome = null;
+            }
+            saveState();
+            renderPicker();
+          });
+
+          /* --- View 3: Roster Events --- */
+          document.getElementById('addStudentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var input = document.getElementById('newStudentNameInput');
+            var name = input.value.trim();
+            if (!name) return;
+            state.students.push({
+              id: 'st-' + Date.now(),
+              name: name,
+              handRaised: false,
+              spokenCount: 0
+            });
+            input.value = '';
+            saveState();
+            renderRoster();
+            showToast(name + ' sınıf listesine eklendi.');
+          });
+
+          document.getElementById('rosterTableBody').addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-delete-student]');
+            if (!btn) return;
+            var id = btn.getAttribute('data-delete-student');
+            state.students = state.students.filter(function (s) {
+              return s.id !== id;
+            });
+            state.spokenRoundIds = state.spokenRoundIds.filter(function (sid) {
+              return sid !== id;
+            });
+            saveState();
+            renderRoster();
+            showToast('Öğrenci listeden kaldırıldı.');
+          });
+
+          document.getElementById('applyBulkStudentsBtn').addEventListener('click', function () {
+            var raw = document.getElementById('bulkStudentsInput').value;
+            var lines = raw
+              .split(/\r?\n/)
+              .map(function (line) {
+                return line.trim();
+              })
+              .filter(Boolean);
+
+            if (!lines.length) {
+              showToast('Lütfen en az bir öğrenci adı girin.');
+              return;
+            }
+
+            state.students = lines.map(function (name, idx) {
+              var existing = state.students.find(function (s) {
+                return s.name.toLowerCase() === name.toLowerCase();
+              });
+              return {
+                id: existing ? existing.id : 'st-' + Date.now() + '-' + idx,
+                name: name,
+                handRaised: existing ? existing.handRaised : false,
+                spokenCount: existing ? existing.spokenCount : 0
+              };
+            });
+            state.selectedStudentId = null;
+            state.selectedOutcome = null;
+            saveState();
+            renderRoster();
+            showToast(lines.length + ' öğrenci ile sınıf listesi güncellendi.');
+          });
+
+          document.getElementById('resetCountsBtn').addEventListener('click', function () {
+            state.students.forEach(function (st) {
+              st.spokenCount = 0;
+            });
+            state.spokenRoundIds = [];
+            state.spokenHistory = [];
+            saveState();
+            renderRoster();
+            showToast('Tüm söz hakkı sayaçları sıfırlandı.');
+          });
+
+          document.getElementById('restoreDefaultStudentsBtn').addEventListener('click', function () {
+            state.students = buildDefaultStudents();
+            state.spokenRoundIds = [];
+            state.spokenHistory = [];
+            state.selectedStudentId = null;
+            state.selectedOutcome = null;
+            saveState();
+            renderRoster();
+            showToast('20 örnek öğrenci listesi geri yüklendi.');
+          });
+
+          /* --- Footer JSON Backup / Restore --- */
+          document.getElementById('exportDataBtn').addEventListener('click', function () {
+            var backup = {
+              portal: 'Gönül Gençyılmaz Öğretmen Portalı',
+              exportedAt: new Date().toISOString(),
+              homeworks: state.homeworks,
+              students: state.students
+            };
+            var blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'gonul-gencyilmaz-portal-yedek.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 1000);
+            showToast('Portal yedeği indirildi.');
+          });
+
+          document.getElementById('importDataInput').addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var parsed = JSON.parse(String(reader.result || ''));
+                if (Array.isArray(parsed.homeworks)) state.homeworks = parsed.homeworks;
+                if (Array.isArray(parsed.students) && parsed.students.length) state.students = parsed.students;
+                saveState();
+                renderHomeworks();
+                renderPicker();
+                renderRoster();
+                showToast('Yedek başarıyla yüklendi.');
+              } catch (err) {
+                showToast('Geçersiz yedek dosyası.');
+              }
+              e.target.value = '';
+            };
+            reader.readAsText(file);
+          });
+
+          window.addEventListener('hashchange', function () {
+            checkHashForSharedData();
+            switchView(state.activeView);
+          });
+        }
+
+        /* Initialize */
+        loadState();
+        bindEvents();
+        switchView(state.activeView);
+      })();
+    </script>
+  </body>
+</html>
